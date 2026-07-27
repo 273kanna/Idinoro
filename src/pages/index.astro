@@ -1,17 +1,27 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.jsx";
+import Hero from "../components/Hero.jsx";
+import Services from "../components/Services.jsx";
+import Portfolio from "../components/Portfolio.jsx";
+import Testimonials from "../components/Testimonials.jsx";
+import Contact from "../components/Contact.jsx";
+import Footer from "../components/Footer.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  {/* Sticky Navigation */}
+  <Navbar client:load />
+
+  {/* Main Sections */}
+  <main>
+    <Hero client:load />
+    <Services client:visible />
+    <Portfolio client:visible />
+    <Testimonials client:visible />
+    <Contact client:visible />
+  </main>
+
+  {/* Footer */}
+  <Footer />
+</Layout>

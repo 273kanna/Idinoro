@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-brand-bg: #fcfaf6;
+  --color-brand-bg-soft: #f4efe2;
+  --color-brand-bg-card: #ffffff;
+  --color-brand-border: rgba(78, 54, 41, 0.12);
+  --color-brand-gold: #704214;
+  --color-brand-gold-hover: #52300e;
+  --color-brand-text: #1d1916;
+  --color-brand-text-muted: #6e645e;
+  
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Cormorant Garamond', serif;
+  
+  /* Utilities */
+  --animate-fade-in: fade-in 1s ease-out forwards;
+  --animate-slide-up: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom base styles */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #e2dac9;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-gold);
+}
+
+/* Custom Vintage Wooden Panels (Linen Glassmorphism) */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(78, 54, 41, 0.08);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(112, 66, 20, 0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -12px rgba(78, 54, 41, 0.08);
+}
+
+.glass-nav {
+  background: rgba(252, 250, 246, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(78, 54, 41, 0.08);
+}
+
+/* Vintage wood details instead of gold gradients */
+.gold-gradient-text {
+  color: #4e3629;
+  background: none;
+  -webkit-text-fill-color: initial;
+  -webkit-background-clip: initial;
+}
+
+.gold-button {
+  background: #1d1916;
+  color: #fcfaf6;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 1px solid #1d1916;
+  box-shadow: 0 4px 12px -2px rgba(29, 25, 22, 0.15);
+}
+
+.gold-button:hover {
+  transform: translateY(-1px);
+  background: #704214;
+  border-color: #704214;
+  box-shadow: 0 6px 16px -2px rgba(112, 66, 20, 0.25);
+}
+
+.gold-button-outline {
+  border: 1px solid #1d1916;
+  color: #1d1916;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.gold-button-outline:hover {
+  background: #1d1916;
+  color: #fcfaf6;
+  transform: translateY(-1px);
+}
